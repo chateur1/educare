@@ -1,0 +1,86 @@
+version: '3.9'
+
+services:
+
+  # ── PostgreSQL Database ──────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: educare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       educare
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - educare_db_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d educare"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Node.js Backend ──────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: educare-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT:         5000
+      NODE_ENV:     development
+      DB_HOST:      db
+      DB_PORT:      5432
+      DB_NAME:      educare
+      DB_USER:      postgres
+      DB_PASSWORD:  postgres123
+      JWT_SECRET:   educare_jwt_secret_change_me_in_prod_2026
+      JWT_EXPIRES_IN: 7d
+      CLIENT_URL:   http://localhost:5173
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  # ── React Frontend ───────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: educare-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+      VITE_GROQ_API_KEY: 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
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  # ── pgAdmin (optional — DB GUI) ──────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: educare-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    admin@educare.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+volumes:
+  educare_db_data:
+    driver: local

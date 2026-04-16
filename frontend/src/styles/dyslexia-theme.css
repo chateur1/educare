@@ -1,0 +1,49 @@
+/* ── Dyslexia-friendly theme ─────────────────────────────────
+   Activated by adding data-dyslexic="true" to <html>
+   Font: OpenDyslexic (loaded from CDN in index.html)
+──────────────────────────────────────────────────────────── */
+
+[data-dyslexic="true"] body,
+[data-dyslexic="true"] button,
+[data-dyslexic="true"] input,
+[data-dyslexic="true"] select,
+[data-dyslexic="true"] textarea,
+[data-dyslexic="true"] p,
+[data-dyslexic="true"] h1,
+[data-dyslexic="true"] h2,
+[data-dyslexic="true"] h3,
+[data-dyslexic="true"] label {
+  font-family: 'OpenDyslexic', 'Nunito', sans-serif !important;
+  letter-spacing: 0.06em;
+  word-spacing:   0.12em;
+  line-height:    1.9;
+}
+
+/* Larger, more spaced text for reading tasks */
+[data-dyslexic="true"] .reading-text {
+  font-size:      1.3rem;
+  line-height:    2.2;
+  letter-spacing: 0.08em;
+  word-spacing:   0.2em;
+}
+
+/* High contrast buttons */
+[data-dyslexic="true"] .btn-primary {
+  background: #1D4ED8 !important;
+  font-size:  1.25rem !important;
+  padding:    1.2rem 2.5rem !important;
+}
+
+/* Softer background for reading area */
+[data-dyslexic="true"] .reading-card {
+  background: #FEFCE8;
+  border: 2px solid #FDE68A;
+}
+
+/* Pastel answer buttons — easier to distinguish */
+[data-dyslexic="true"] .choice-btn {
+  background:   #F0F9FF !important;
+  border-color: #BAE6FD !important;
+  font-size:    1.4rem  !important;
+  padding:      1.2rem  !important;
+}

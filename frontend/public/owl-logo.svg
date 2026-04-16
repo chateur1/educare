@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Body -->
+  <ellipse cx="32" cy="38" rx="18" ry="20" fill="#7C3AED"/>
+  <!-- Head -->
+  <ellipse cx="32" cy="22" rx="16" ry="15" fill="#7C3AED"/>
+  <!-- Ears/horns -->
+  <polygon points="18,12 22,4 26,12" fill="#5B21B6"/>
+  <polygon points="38,12 42,4 46,12" fill="#5B21B6"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="24" rx="12" ry="11" fill="#DDD6FE"/>
+  <!-- Left eye outer -->
+  <circle cx="26" cy="22" r="6" fill="white"/>
+  <!-- Right eye outer -->
+  <circle cx="38" cy="22" r="6" fill="white"/>
+  <!-- Left eye inner -->
+  <circle cx="26" cy="22" r="4" fill="#1D4ED8"/>
+  <!-- Right eye inner -->
+  <circle cx="38" cy="22" r="4" fill="#1D4ED8"/>
+  <!-- Pupils -->
+  <circle cx="27" cy="21" r="1.5" fill="black"/>
+  <circle cx="39" cy="21" r="1.5" fill="black"/>
+  <!-- Eye shine -->
+  <circle cx="27.5" cy="20.5" r="0.8" fill="white"/>
+  <circle cx="39.5" cy="20.5" r="0.8" fill="white"/>
+  <!-- Beak -->
+  <polygon points="30,27 34,27 32,31" fill="#F59E0B"/>
+  <!-- Belly -->
+  <ellipse cx="32" cy="42" rx="10" ry="12" fill="#EDE9FE"/>
+  <!-- Belly pattern -->
+  <ellipse cx="32" cy="40" rx="6" ry="5" fill="#DDD6FE"/>
+  <ellipse cx="32" cy="48" rx="5" ry="4" fill="#DDD6FE"/>
+  <!-- Wings -->
+  <ellipse cx="16" cy="40" rx="7" ry="12" fill="#5B21B6" transform="rotate(-10 16 40)"/>
+  <ellipse cx="48" cy="40" rx="7" ry="12" fill="#5B21B6" transform="rotate(10 48 40)"/>
+  <!-- Feet -->
+  <ellipse cx="26" cy="57" rx="5" ry="3" fill="#F59E0B"/>
+  <ellipse cx="38" cy="57" rx="5" ry="3" fill="#F59E0B"/>
+</svg>

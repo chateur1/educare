@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.npm
+
+# Environment variables — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+educare_db_data/
+
+# IDE
+.vscode/
+.idea/
